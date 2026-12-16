@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ClausePattern } from './ClausePattern.js';
 import type { ProcedureRecord } from './ProcedureRecord.js';
+import type { CoverageReport } from './CoverageReport.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,6 +19,8 @@ import type {
 
 export namespace Jurisdiction {
   export type PropertyKeys =
+    | 'anchorVerified'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,16 +29,30 @@ export namespace Jurisdiction {
     | 'jurisdictionCode'
     | 'jurisdictionName'
     | 'lastVerifiedAt'
-    | 'referralRequired'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly anchoredPatterns: $SingleLinkAccessor<ClausePattern>;
     readonly availableProcedures: ProcedureRecord.ObjectSet;
-    readonly patternRecords: $SingleLinkAccessor<ClausePattern>;
+    readonly coveringReports: $SingleLinkAccessor<CoverageReport>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'AnchorVerified'
+     */
+    readonly anchorVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +104,15 @@ export namespace Jurisdiction {
     /**
      *   property status: active
      *
-     *   display name: 'ReferralRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly referralRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +155,7 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
     strictProps: Jurisdiction.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Jurisdiction';
-    description: 'A geographic jurisdiction (state or territory) with associated statutory disclosure rules and referral networks.';
+    description: 'A legal jurisdiction (state, county, or federal) with associated statutory anchors and disclosure rules.';
     displayName: 'Jurisdiction';
     icon: {
       type: 'blueprint';
@@ -141,19 +164,32 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      anchoredPatterns: $ObjectMetadata.Link<ClausePattern, false>;
       availableProcedures: $ObjectMetadata.Link<ProcedureRecord, true>;
-      patternRecords: $ObjectMetadata.Link<ClausePattern, false>;
+      coveringReports: $ObjectMetadata.Link<CoverageReport, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'AnchorVerified'
+       */
+      anchorVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +241,15 @@ export interface Jurisdiction extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ReferralRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      referralRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateCoverageReport {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    coverageScore: {
+      displayName: 'CoverageScore';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,29 +47,41 @@ export namespace generateCoverageReport {
       nullable: false;
       type: 'string';
     };
-    generatedAt: {
-      displayName: 'GeneratedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    matchedPatterns: {
-      displayName: 'MatchedPatterns';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
-    referralCount: {
-      displayName: 'ReferralCount';
+    isPublished: {
+      displayName: 'IsPublished';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    referralRate: {
+      displayName: 'ReferralRate';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    reportDate: {
+      displayName: 'ReportDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     totalDocuments: {
       displayName: 'TotalDocuments';
@@ -80,9 +104,13 @@ export namespace generateCoverageReport {
   };
 
   /**
-   * Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio.
+   * Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly coverageScore?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,13 +119,17 @@ export namespace generateCoverageReport {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly generatedAt: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly matchedPatterns: ActionParam.PrimitiveType<'integer'>;
+    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly referralCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly referralRate: ActionParam.PrimitiveType<'double'>;
+
+    readonly reportDate: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly totalDocuments: ActionParam.PrimitiveType<'integer'>;
 
@@ -109,7 +141,7 @@ export namespace generateCoverageReport {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio.
+     * Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateCoverageReport.Params,
@@ -124,20 +156,24 @@ export namespace generateCoverageReport {
 }
 
 /**
- * Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio.
+ * Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"double">} [coverageScore]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} generatedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} matchedPatterns
- * @param {ActionParam.PrimitiveType<"integer">} [referralCount]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} referralRate
+ * @param {ActionParam.PrimitiveType<"timestamp">} reportDate
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"integer">} totalDocuments
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +181,7 @@ export namespace generateCoverageReport {
 export interface generateCoverageReport extends ActionDefinition<generateCoverageReport.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateCoverageReport';
-    description: "Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio.";
+    description: 'Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report.';
     displayName: 'Generate Coverage Report';
     modifiedEntities: {
       CoverageReport: {

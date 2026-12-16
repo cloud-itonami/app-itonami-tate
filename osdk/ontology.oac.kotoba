@@ -6,64 +6,72 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-tate")
   (:iri-base "https://itonami.cloud/ns/tate-legal-defense#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :tate-legal-defense/MemberDocument
     (:extends [:kotoba/Resource])
-    (:implements [:tate-legal-defense/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tate-legal-defense/entityId)
-    (:required [:tate-legal-defense/entityId :tate-legal-defense/documentType :tate-legal-defense/receivedAt :tate-legal-defense/sourceChannel :tate-legal-defense/isProcessed])
-    (:invariant "The actor must never emit a legal conclusion, deadline computation, or representation commitment; all outputs are informational disclosure o")
-    (:meaning "Establishes the actor's non-adjudicating, non-representing boundary; the actor discloses information but never calculates deadlines, represe"))
+    (:required [:tate-legal-defense/entityId :tate-legal-defense/documentType :tate-legal-defense/receivedAt :tate-legal-defense/triageStatus :tate-legal-defense/referralRequired :tate-legal-defense/contentDigest])
+    (:invariant "Never calculates calendar deadlines, represents a member, or decides legal validity; high-stakes cases remain referral-forward.")
+    (:meaning "Citizen legal-defense concierge actor that maps notices to statutory anchors and self-submission options without adjudicating legal validity"))
 
   (class :tate-legal-defense/ClausePattern
     (:extends [:kotoba/Resource])
-    (:implements [:tate-legal-defense/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tate-legal-defense/entityId)
-    (:required [:tate-legal-defense/entityId :tate-legal-defense/patternName :tate-legal-defense/riskLevel :tate-legal-defense/statutoryAnchor :tate-legal-defense/matchCount])
-    (:invariant "Every clause pattern must have a non-null statutoryAnchor and a riskLevel within the set {low, medium, high, referral-required}.")
-    (:meaning "Canonical registry of recognized clause patterns with associated statutory anchors and risk classifications, stored as EDN."))
+    (:required [:tate-legal-defense/entityId :tate-legal-defense/patternName :tate-legal-defense/riskLevel :tate-legal-defense/matchFrequency :tate-legal-defense/lastMatchedAt])
+    (:invariant "All patterns must have a verified riskLevel and must not contain personally identifiable information.")
+    (:meaning "Canonical registry of recognized legal clause patterns used for document matching."))
 
   (class :tate-legal-defense/Jurisdiction
     (:extends [:kotoba/Resource])
-    (:implements [:tate-legal-defense/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tate-legal-defense/entityId)
-    (:required [:tate-legal-defense/entityId :tate-legal-defense/jurisdictionCode :tate-legal-defense/jurisdictionName :tate-legal-defense/referralRequired :tate-legal-defense/lastVerifiedAt])
-    (:invariant "No output may reference a statutory anchor whose jurisdiction's lastVerifiedAt is older than the current verification policy threshold.")
-    (:meaning "Ensures that all statutory anchors referenced in outputs have been verified against current-law sources within the jurisdiction's verificati"))
+    (:required [:tate-legal-defense/entityId :tate-legal-defense/jurisdictionCode :tate-legal-defense/jurisdictionName :tate-legal-defense/anchorVerified :tate-legal-defense/lastVerifiedAt])
+    (:invariant "All anchors require current-law verification before disclosure; unverified anchors must not be surfaced to members.")
+    (:meaning "Statutory anchor linking a jurisdiction to current-law disclosures and self-submission procedures."))
 
   (class :tate-legal-defense/ProcedureRecord
     (:extends [:kotoba/Resource])
-    (:implements [:tate-legal-defense/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tate-legal-defense/entityId)
     (:required [:tate-legal-defense/entityId :tate-legal-defense/procedureName :tate-legal-defense/procedureType :tate-legal-defense/isSelfSubmit :tate-legal-defense/estimatedCost])
-    (:invariant "A SocialPost may only be published when termsCleared is true; publication without compliance is a contract violation.")
-    (:meaning "Validates that generated social posts and public disclosures pass terms scanning before publication."))
+    (:invariant "Egress is denied by default; publication requires explicit egressPermitted=true and platform allowlist membership.")
+    (:meaning "ADR-2608130100 egress posture governing whether content may be published to external platforms."))
 
   (class :tate-legal-defense/CoverageReport
     (:extends [:kotoba/Resource])
-    (:implements [:tate-legal-defense/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tate-legal-defense/entityId)
-    (:required [:tate-legal-defense/entityId :tate-legal-defense/generatedAt :tate-legal-defense/totalDocuments :tate-legal-defense/matchedPatterns :tate-legal-defense/referralCount])
-    (:invariant "Any mutation to canonical state must be expressed in EDN; JSON output is a derived projection and must never be written back as source of tr")
-    (:meaning "Enforces that EDN is the canonical representation for actor metadata, registries, schema, and state; JSON projections are wire-only and non-"))
+    (:required [:tate-legal-defense/entityId :tate-legal-defense/reportDate :tate-legal-defense/totalDocuments :tate-legal-defense/referralRate :tate-legal-defense/coverageScore :tate-legal-defense/isPublished])
+    (:invariant "A document cannot transition to execution mode without a matching validation digest from the admission phase.")
+    (:meaning "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE execution mode."))
 
   (class :tate-legal-defense/SocialPost
     (:extends [:kotoba/Resource])
-    (:implements [:tate-legal-defense/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tate-legal-defense/entityId)
-    (:required [:tate-legal-defense/entityId :tate-legal-defense/platform :tate-legal-defense/publishedAt :tate-legal-defense/termsCleared :tate-legal-defense/engagementScore])
+    (:required [:tate-legal-defense/entityId :tate-legal-defense/platform :tate-legal-defense/postContent :tate-legal-defense/publishedAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A publicly disclosed informational post generated from coverage analysis, subject to terms scanning and jurisdictional compliance."))
+    (:meaning "A published social media post communicating coverage updates, jurisdictional changes, or concierge service announcements."))
 
-  (relation :tate-legal-defense/memberDocumentHasClausePattern
+  (relation :tate-legal-defense/memberDocumentMatchesClausePattern
     (:from :tate-legal-defense/MemberDocument)
     (:to :tate-legal-defense/ClausePattern)
     (:foreign-key :tate-legal-defense/entityId))
 
-  (relation :tate-legal-defense/clausePatternBelongsToJurisdiction
+  (relation :tate-legal-defense/clausePatternAnchoredToJurisdiction
     (:from :tate-legal-defense/ClausePattern)
     (:to :tate-legal-defense/Jurisdiction)
     (:foreign-key :tate-legal-defense/entityId))
@@ -73,44 +81,56 @@
     (:to :tate-legal-defense/ProcedureRecord)
     (:foreign-key :tate-legal-defense/entityId))
 
-  (relation :tate-legal-defense/coverageReportCoversMemberDocument
+  (relation :tate-legal-defense/coverageReportCoversJurisdiction
     (:from :tate-legal-defense/CoverageReport)
-    (:to :tate-legal-defense/MemberDocument)
+    (:to :tate-legal-defense/Jurisdiction)
     (:foreign-key :tate-legal-defense/entityId))
 
-  (relation :tate-legal-defense/socialPostDerivedFromCoverageReport
+  (relation :tate-legal-defense/socialPostReferencesCoverageReport
     (:from :tate-legal-defense/SocialPost)
     (:to :tate-legal-defense/CoverageReport)
     (:foreign-key :tate-legal-defense/entityId))
+
+  (cross-relation :tate-legal-defense/tateLegalDefenseToRepositoryAnchor
+    (:from :tate-legal-defense/MemberDocument)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tate-legal-defense/repositoryAnchorId))
+
+  (cross-relation :tate-legal-defense/tateLegalDefenseToCanonicalParent
+    (:from :tate-legal-defense/MemberDocument)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tate-legal-defense/canonicalTargetId))
 
   (action :tate-legal-defense/triage-member-document
     (:target :tate-legal-defense/MemberDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initiates pattern matching and statutory anchor lookup for a newly received member document, setting isProcessed to true upon completion."))
-
-  (action :tate-legal-defense/generate-coverage-report
-    (:target :tate-legal-defense/CoverageReport)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio."))
-
-  (action :tate-legal-defense/publish-social-post
-    (:target :tate-legal-defense/SocialPost)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Publishes a coverage-derived informational post after verifying terms scanning compliance and jurisdictional disclosure rules."))
+    (:meaning "Classifies a received member document against clause patterns and sets the triage status, flagging for referral if risk level is high or critical."))
 
   (action :tate-legal-defense/verify-jurisdiction-anchors
     (:target :tate-legal-defense/Jurisdiction)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Updates the lastVerifiedAt timestamp and re-validates statutory anchor references for a jurisdiction against current-law sources."))
+    (:meaning "Re-validates statutory anchors for a jurisdiction against current law sources and updates the anchorVerified flag and lastVerifiedAt timestamp."))
+
+  (action :tate-legal-defense/generate-coverage-report
+    (:target :tate-legal-defense/CoverageReport)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report."))
+
+  (action :tate-legal-defense/publish-social-post
+    (:target :tate-legal-defense/SocialPost)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Publishes a social media post to the specified platform, enforcing egress policy checks and linking to the associated coverage report."))
 
   (action :tate-legal-defense/flag-referral-required
     (:target :tate-legal-defense/MemberDocument)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules."))
+    (:meaning "Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected."))
 
 )

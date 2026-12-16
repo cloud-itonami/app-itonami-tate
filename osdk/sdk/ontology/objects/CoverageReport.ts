@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MemberDocument } from './MemberDocument.js';
+import type { Jurisdiction } from './Jurisdiction.js';
 import type { SocialPost } from './SocialPost.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,24 +18,40 @@ import type {
 
 export namespace CoverageReport {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'coverageScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generatedAt'
     | 'governanceStatus'
-    | 'matchedPatterns'
-    | 'referralCount'
+    | 'isPublished'
+    | 'ontologyVerificationState'
+    | 'referralRate'
+    | 'reportDate'
+    | 'repositoryAnchorId'
     | 'totalDocuments'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly analyzedDocuments: MemberDocument.ObjectSet;
-    readonly derivedPosts: $SingleLinkAccessor<SocialPost>;
+    readonly coveredJurisdictions: Jurisdiction.ObjectSet;
+    readonly referencingPosts: $SingleLinkAccessor<SocialPost>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageScore'
+     */
+    readonly coverageScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -63,27 +79,39 @@ export namespace CoverageReport {
     /**
      *   property status: active
      *
-     *   display name: 'GeneratedAt'
-     */
-    readonly generatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MatchedPatterns'
+     *   display name: 'IsPublished'
      */
-    readonly matchedPatterns: $PropType['integer'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReferralCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly referralCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReferralRate'
+     */
+    readonly referralRate: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReportDate'
+     */
+    readonly reportDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     strictProps: CoverageReport.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CoverageReport';
-    description: "A generated report summarizing statutory coverage, clause match results, and referral recommendations for a member's document portfolio.";
+    description: 'A generated report summarizing jurisdictional coverage, clause match statistics, and referral rates.';
     displayName: 'Coverage Report';
     icon: {
       type: 'blueprint';
@@ -141,19 +169,31 @@ export interface CoverageReport extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      analyzedDocuments: $ObjectMetadata.Link<MemberDocument, true>;
-      derivedPosts: $ObjectMetadata.Link<SocialPost, false>;
+      coveredJurisdictions: $ObjectMetadata.Link<Jurisdiction, true>;
+      referencingPosts: $ObjectMetadata.Link<SocialPost, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageScore'
+       */
+      coverageScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,27 +221,39 @@ export interface CoverageReport extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeneratedAt'
-       */
-      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MatchedPatterns'
+       *   display name: 'IsPublished'
        */
-      matchedPatterns: $PropertyDef<'integer', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReferralCount'
+       *   display name: 'OntologyVerificationState'
        */
-      referralCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReferralRate'
+       */
+      referralRate: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReportDate'
+       */
+      reportDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

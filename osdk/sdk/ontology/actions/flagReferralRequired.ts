@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace flagReferralRequired {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    contentDigest: {
+      displayName: 'ContentDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -47,11 +59,11 @@ export namespace flagReferralRequired {
       nullable: false;
       type: 'string';
     };
-    isProcessed: {
-      displayName: 'IsProcessed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     receivedAt: {
       displayName: 'ReceivedAt';
@@ -59,8 +71,20 @@ export namespace flagReferralRequired {
       nullable: false;
       type: 'timestamp';
     };
-    sourceChannel: {
-      displayName: 'SourceChannel';
+    referralRequired: {
+      displayName: 'ReferralRequired';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    triageStatus: {
+      displayName: 'TriageStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +104,13 @@ export namespace flagReferralRequired {
   };
 
   /**
-   * Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules.
+   * Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly contentDigest?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly documentType: ActionParam.PrimitiveType<'string'>;
@@ -95,11 +123,15 @@ export namespace flagReferralRequired {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isProcessed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly receivedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly sourceChannel: ActionParam.PrimitiveType<'string'>;
+    readonly referralRequired?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly triageStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace flagReferralRequired {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules.
+     * Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: flagReferralRequired.Params,
@@ -124,28 +156,32 @@ export namespace flagReferralRequired {
 }
 
 /**
- * Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules.
+ * Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [contentDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} documentType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isProcessed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"timestamp">} receivedAt
- * @param {ActionParam.PrimitiveType<"string">} sourceChannel
+ * @param {ActionParam.PrimitiveType<"boolean">} [referralRequired]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} triageStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface flagReferralRequired extends ActionDefinition<flagReferralRequired.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'flagReferralRequired';
-    description: 'Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules.';
+    description: 'Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected.';
     displayName: 'Flag Referral Required';
     modifiedEntities: {
       MemberDocument: {

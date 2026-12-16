@@ -2,7 +2,7 @@
   "actionTypes": {
     "flag-referral-required": {
       "apiName": "flag-referral-required",
-      "description": "Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules.",
+      "description": "Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected.",
       "displayName": "Flag Referral Required",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -109,12 +127,12 @@
             }
           }
         },
-        "isProcessed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsProcessed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -127,12 +145,30 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceChannel": {
+        "referralRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ReferralRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceChannel",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triageStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TriageStatus",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +196,7 @@
     },
     "generate-coverage-report": {
       "apiName": "generate-coverage-report",
-      "description": "Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio.",
+      "description": "Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report.",
       "displayName": "Generate Coverage Report",
       "operations": [
         {
@@ -169,6 +205,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "coverageScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "CoverageScore",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -223,15 +277,6 @@
             }
           }
         },
-        "generatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "GeneratedAt",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -267,21 +312,48 @@
             }
           }
         },
-        "matchedPatterns": {
+        "isPublished": {
           "dataType": {
-            "type": "integer"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "MatchedPatterns",
+          "displayName": "IsPublished",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "referralRate": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ReferralRate",
           "required": true,
           "typeClasses": []
         },
-        "referralCount": {
+        "reportDate": {
           "dataType": {
-            "type": "integer"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReferralCount",
+          "displayName": "ReportDate",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -318,7 +390,7 @@
     },
     "publish-social-post": {
       "apiName": "publish-social-post",
-      "description": "Publishes a coverage-derived informational post after verifying terms scanning compliance and jurisdictional disclosure rules.",
+      "description": "Publishes a social media post to the specified platform, enforcing egress policy checks and linking to the associated coverage report.",
       "displayName": "Publish Social Post",
       "operations": [
         {
@@ -327,6 +399,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -343,15 +424,6 @@
           "description": "",
           "displayName": "EgressPermitted",
           "required": true,
-          "typeClasses": []
-        },
-        "engagementScore": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "EngagementScore",
-          "required": false,
           "typeClasses": []
         },
         "entityId": {
@@ -425,12 +497,30 @@
             }
           }
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "platform": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "Platform",
+          "required": true,
+          "typeClasses": []
+        },
+        "postContent": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PostContent",
           "required": true,
           "typeClasses": []
         },
@@ -443,13 +533,13 @@
           "required": true,
           "typeClasses": []
         },
-        "termsCleared": {
+        "repositoryAnchorId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "TermsCleared",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -476,7 +566,7 @@
     },
     "triage-member-document": {
       "apiName": "triage-member-document",
-      "description": "Initiates pattern matching and statutory anchor lookup for a newly received member document, setting isProcessed to true upon completion.",
+      "description": "Classifies a received member document against clause patterns and sets the triage status, flagging for referral if risk level is high or critical.",
       "displayName": "Triage Member Document",
       "operations": [
         {
@@ -485,6 +575,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -583,12 +691,12 @@
             }
           }
         },
-        "isProcessed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsProcessed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -601,12 +709,30 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceChannel": {
+        "referralRequired": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ReferralRequired",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceChannel",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "triageStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TriageStatus",
           "required": true,
           "typeClasses": []
         },
@@ -634,7 +760,7 @@
     },
     "verify-jurisdiction-anchors": {
       "apiName": "verify-jurisdiction-anchors",
-      "description": "Updates the lastVerifiedAt timestamp and re-validates statutory anchor references for a jurisdiction against current-law sources.",
+      "description": "Re-validates statutory anchors for a jurisdiction against current law sources and updates the anchorVerified flag and lastVerifiedAt timestamp.",
       "displayName": "Verify Jurisdiction Anchors",
       "operations": [
         {
@@ -643,6 +769,24 @@
         }
       ],
       "parameters": {
+        "anchorVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "AnchorVerified",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -759,13 +903,22 @@
           "required": false,
           "typeClasses": []
         },
-        "referralRequired": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ReferralRequired",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tate under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "ClausePattern": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -916,15 +1061,15 @@
           "cardinality": "ONE",
           "displayName": "matchedDocuments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.MemberDocument.member-document-has-clause-pattern.ClausePattern",
+          "linkTypeRid": "ri.MemberDocument.member-document-matches-clause-pattern.ClausePattern",
           "objectTypeApiName": "MemberDocument",
           "status": "ACTIVE"
         },
         {
-          "apiName": "applicableJurisdictions",
+          "apiName": "anchoredJurisdictions",
           "cardinality": "MANY",
-          "displayName": "applicableJurisdictions",
-          "linkTypeRid": "ri.ClausePattern.clause-pattern-belongs-to-jurisdiction.Jurisdiction",
+          "displayName": "anchoredJurisdictions",
+          "linkTypeRid": "ri.ClausePattern.clause-pattern-anchored-to-jurisdiction.Jurisdiction",
           "objectTypeApiName": "Jurisdiction",
           "status": "ACTIVE"
         }
@@ -933,7 +1078,7 @@
         "aliases": [],
         "apiName": "ClausePattern",
         "datasources": [],
-        "description": "A recognized legal clause or contractual provision pattern used to match against member documents.",
+        "description": "A recognized legal clause or contract pattern used to match against member documents.",
         "displayName": "Clause Pattern",
         "icon": {
           "color": "#2D72D2",
@@ -943,6 +1088,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ClausePattern.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1003,12 +1160,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchCount": {
+          "lastMatchedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastMatchedAt",
+            "rid": "ri.ClausePattern.lastMatchedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "matchFrequency": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MatchCount",
-            "rid": "ri.ClausePattern.matchCount",
+            "displayName": "MatchFrequency",
+            "rid": "ri.ClausePattern.matchFrequency",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ClausePattern.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1027,24 +1208,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskLevel": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskLevel",
-            "rid": "ri.ClausePattern.riskLevel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ClausePattern.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "statutoryAnchor": {
+          "riskLevel": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StatutoryAnchor",
-            "rid": "ri.ClausePattern.statutoryAnchor",
+            "displayName": "RiskLevel",
+            "rid": "ri.ClausePattern.riskLevel",
             "status": {
               "type": "active"
             },
@@ -1085,7 +1266,7 @@
     "CoverageReport": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1094,19 +1275,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "analyzedDocuments",
+          "apiName": "coveredJurisdictions",
           "cardinality": "MANY",
-          "displayName": "analyzedDocuments",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-member-document.MemberDocument",
-          "objectTypeApiName": "MemberDocument",
+          "displayName": "coveredJurisdictions",
+          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-jurisdiction.Jurisdiction",
+          "objectTypeApiName": "Jurisdiction",
           "status": "ACTIVE"
         },
         {
-          "apiName": "derivedPosts",
+          "apiName": "referencingPosts",
           "cardinality": "ONE",
-          "displayName": "derivedPosts",
+          "displayName": "referencingPosts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.SocialPost.social-post-derived-from-coverage-report.CoverageReport",
+          "linkTypeRid": "ri.SocialPost.social-post-references-coverage-report.CoverageReport",
           "objectTypeApiName": "SocialPost",
           "status": "ACTIVE"
         }
@@ -1115,7 +1296,7 @@
         "aliases": [],
         "apiName": "CoverageReport",
         "datasources": [],
-        "description": "A generated report summarizing statutory coverage, clause match results, and referral recommendations for a member's document portfolio.",
+        "description": "A generated report summarizing jurisdictional coverage, clause match statistics, and referral rates.",
         "displayName": "Coverage Report",
         "icon": {
           "color": "#2D72D2",
@@ -1125,6 +1306,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CoverageReport.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageScore",
+            "rid": "ri.CoverageReport.coverageScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1173,18 +1378,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GeneratedAt",
-            "rid": "ri.CoverageReport.generatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1197,24 +1390,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "matchedPatterns": {
+          "isPublished": {
             "dataType": {
-              "type": "integer"
+              "type": "boolean"
             },
-            "displayName": "MatchedPatterns",
-            "rid": "ri.CoverageReport.matchedPatterns",
+            "displayName": "IsPublished",
+            "rid": "ri.CoverageReport.isPublished",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referralCount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ReferralCount",
-            "rid": "ri.CoverageReport.referralCount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CoverageReport.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "referralRate": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ReferralRate",
+            "rid": "ri.CoverageReport.referralRate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "reportDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReportDate",
+            "rid": "ri.CoverageReport.reportDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CoverageReport.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1267,7 +1496,7 @@
     "Jurisdiction": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,11 +1505,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "patternRecords",
+          "apiName": "anchoredPatterns",
           "cardinality": "ONE",
-          "displayName": "patternRecords",
+          "displayName": "anchoredPatterns",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ClausePattern.clause-pattern-belongs-to-jurisdiction.Jurisdiction",
+          "linkTypeRid": "ri.ClausePattern.clause-pattern-anchored-to-jurisdiction.Jurisdiction",
           "objectTypeApiName": "ClausePattern",
           "status": "ACTIVE"
         },
@@ -1291,13 +1520,22 @@
           "linkTypeRid": "ri.Jurisdiction.jurisdiction-offers-procedure.ProcedureRecord",
           "objectTypeApiName": "ProcedureRecord",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "coveringReports",
+          "cardinality": "ONE",
+          "displayName": "coveringReports",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-jurisdiction.Jurisdiction",
+          "objectTypeApiName": "CoverageReport",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "Jurisdiction",
         "datasources": [],
-        "description": "A geographic jurisdiction (state or territory) with associated statutory disclosure rules and referral networks.",
+        "description": "A legal jurisdiction (state, county, or federal) with associated statutory anchors and disclosure rules.",
         "displayName": "Jurisdiction",
         "icon": {
           "color": "#2D72D2",
@@ -1307,6 +1545,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "anchorVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "AnchorVerified",
+            "rid": "ri.Jurisdiction.anchorVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Jurisdiction.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1403,12 +1665,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "referralRequired": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "ReferralRequired",
-            "rid": "ri.Jurisdiction.referralRequired",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Jurisdiction.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Jurisdiction.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1449,7 +1723,7 @@
     "MemberDocument": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1461,17 +1735,26 @@
           "apiName": "matchedPatterns",
           "cardinality": "MANY",
           "displayName": "matchedPatterns",
-          "linkTypeRid": "ri.MemberDocument.member-document-has-clause-pattern.ClausePattern",
+          "linkTypeRid": "ri.MemberDocument.member-document-matches-clause-pattern.ClausePattern",
           "objectTypeApiName": "ClausePattern",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sourceReport",
+          "apiName": "repositoryAnchor",
           "cardinality": "ONE",
-          "displayName": "sourceReport",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CoverageReport.coverage-report-covers-member-document.MemberDocument",
-          "objectTypeApiName": "CoverageReport",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tate-legal-defense-to-repository-anchor.MemberDocument",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tate-legal-defense-to-canonical-parent.MemberDocument",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1489,6 +1772,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.MemberDocument.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.MemberDocument.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1561,12 +1868,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isProcessed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsProcessed",
-            "rid": "ri.MemberDocument.isProcessed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.MemberDocument.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1585,12 +1892,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceChannel": {
+          "referralRequired": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ReferralRequired",
+            "rid": "ri.MemberDocument.referralRequired",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceChannel",
-            "rid": "ri.MemberDocument.sourceChannel",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.MemberDocument.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "triageStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TriageStatus",
+            "rid": "ri.MemberDocument.triageStatus",
             "status": {
               "type": "active"
             },
@@ -1631,7 +1962,7 @@
     "ProcedureRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1653,7 +1984,7 @@
         "aliases": [],
         "apiName": "ProcedureRecord",
         "datasources": [],
-        "description": "A registered legal procedure or self-submit option available within a jurisdiction for a given document type.",
+        "description": "A registered legal procedure or self-submission option available within a jurisdiction.",
         "displayName": "Procedure Record",
         "icon": {
           "color": "#2D72D2",
@@ -1663,6 +1994,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProcedureRecord.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1747,6 +2090,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProcedureRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "procedureName": {
             "dataType": {
               "type": "string"
@@ -1765,6 +2120,18 @@
             },
             "displayName": "ProcedureType",
             "rid": "ri.ProcedureRecord.procedureType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProcedureRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1805,7 +2172,7 @@
     "SocialPost": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1814,10 +2181,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceReports",
+          "apiName": "referencedReports",
           "cardinality": "MANY",
-          "displayName": "sourceReports",
-          "linkTypeRid": "ri.SocialPost.social-post-derived-from-coverage-report.CoverageReport",
+          "displayName": "referencedReports",
+          "linkTypeRid": "ri.SocialPost.social-post-references-coverage-report.CoverageReport",
           "objectTypeApiName": "CoverageReport",
           "status": "ACTIVE"
         }
@@ -1826,7 +2193,7 @@
         "aliases": [],
         "apiName": "SocialPost",
         "datasources": [],
-        "description": "A publicly disclosed informational post generated from coverage analysis, subject to terms scanning and jurisdictional compliance.",
+        "description": "A published social media post communicating coverage updates, jurisdictional changes, or concierge service announcements.",
         "displayName": "Social Post",
         "icon": {
           "color": "#2D72D2",
@@ -1836,6 +2203,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SocialPost.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1854,18 +2233,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.SocialPost.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "engagementScore": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "EngagementScore",
-            "rid": "ri.SocialPost.engagementScore",
             "status": {
               "type": "active"
             },
@@ -1908,12 +2275,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SocialPost.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "platform": {
             "dataType": {
               "type": "string"
             },
             "displayName": "Platform",
             "rid": "ri.SocialPost.platform",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "postContent": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PostContent",
+            "rid": "ri.SocialPost.postContent",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2323,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "termsCleared": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "TermsCleared",
-            "rid": "ri.SocialPost.termsCleared",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SocialPost.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2365,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tateLegalDefenseGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tateLegalDefenseGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tate-legal-defense-to-repository-anchor.MemberDocument",
+          "objectTypeApiName": "MemberDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tateLegalDefenseDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tateLegalDefenseDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tate-legal-defense-to-canonical-parent.MemberDocument",
+          "objectTypeApiName": "MemberDocument",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTate",
-    "description": "Ontology for a citizen legal-defense concierge actor that maps received notices and contract patterns to disclosed statutory anchors, self-submit options, and professional referrals without adjudicati",
+    "description": "Ontology for a citizen legal-defense concierge that maps notices and contract patterns to statutory anchors, self-submission options, and professional referrals without adjudicating legal validity.",
     "displayName": "Tate Legal Defense Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tate-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
