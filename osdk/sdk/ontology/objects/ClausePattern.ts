@@ -18,24 +18,33 @@ import type {
 
 export namespace ClausePattern {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'matchCount'
+    | 'lastMatchedAt'
+    | 'matchFrequency'
+    | 'ontologyVerificationState'
     | 'patternName'
+    | 'repositoryAnchorId'
     | 'riskLevel'
-    | 'statutoryAnchor'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly applicableJurisdictions: Jurisdiction.ObjectSet;
+    readonly anchoredJurisdictions: Jurisdiction.ObjectSet;
     readonly matchedDocuments: $SingleLinkAccessor<MemberDocument>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -69,9 +78,21 @@ export namespace ClausePattern {
     /**
      *   property status: active
      *
-     *   display name: 'MatchCount'
+     *   display name: 'LastMatchedAt'
      */
-    readonly matchCount: $PropType['integer'] | undefined;
+    readonly lastMatchedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'MatchFrequency'
+     */
+    readonly matchFrequency: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +102,15 @@ export namespace ClausePattern {
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryAnchor'
+     *   display name: 'RiskLevel'
      */
-    readonly statutoryAnchor: $PropType['string'] | undefined;
+    readonly riskLevel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +153,7 @@ export interface ClausePattern extends $ObjectTypeDefinition {
     strictProps: ClausePattern.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ClausePattern';
-    description: 'A recognized legal clause or contractual provision pattern used to match against member documents.';
+    description: 'A recognized legal clause or contract pattern used to match against member documents.';
     displayName: 'Clause Pattern';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,25 @@ export interface ClausePattern extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      applicableJurisdictions: $ObjectMetadata.Link<Jurisdiction, true>;
+      anchoredJurisdictions: $ObjectMetadata.Link<Jurisdiction, true>;
       matchedDocuments: $ObjectMetadata.Link<MemberDocument, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -187,9 +214,21 @@ export interface ClausePattern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MatchCount'
+       *   display name: 'LastMatchedAt'
        */
-      matchCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      lastMatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'MatchFrequency'
+       */
+      matchFrequency: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,15 +238,15 @@ export interface ClausePattern extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryAnchor'
+       *   display name: 'RiskLevel'
        */
-      statutoryAnchor: $PropertyDef<'string', 'nullable', 'single'>;
+      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -13,8 +13,10 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   ClausePattern,
   CoverageReport,
+  RepositoryAnchor,
   Jurisdiction,
   MemberDocument,
+  SekaiShushuDomain,
   ProcedureRecord,
   SocialPost,
 } from './ontology/objects.js';

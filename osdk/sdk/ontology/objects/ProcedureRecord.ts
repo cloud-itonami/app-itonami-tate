@@ -17,6 +17,7 @@ import type {
 
 export namespace ProcedureRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -24,8 +25,10 @@ export namespace ProcedureRecord {
     | 'executionMode'
     | 'governanceStatus'
     | 'isSelfSubmit'
+    | 'ontologyVerificationState'
     | 'procedureName'
     | 'procedureType'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace ProcedureRecord {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,6 +88,12 @@ export namespace ProcedureRecord {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProcedureName'
      */
     readonly procedureName: $PropType['string'] | undefined;
@@ -88,6 +103,12 @@ export namespace ProcedureRecord {
      *   display name: 'ProcedureType'
      */
     readonly procedureType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface ProcedureRecord extends $ObjectTypeDefinition {
     strictProps: ProcedureRecord.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProcedureRecord';
-    description: 'A registered legal procedure or self-submit option available within a jurisdiction for a given document type.';
+    description: 'A registered legal procedure or self-submission option available within a jurisdiction.';
     displayName: 'Procedure Record';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface ProcedureRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       offeringJurisdiction: $ObjectMetadata.Link<Jurisdiction, false>;
@@ -151,6 +172,12 @@ export interface ProcedureRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,6 +223,12 @@ export interface ProcedureRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProcedureName'
        */
       procedureName: $PropertyDef<'string', 'nullable', 'single'>;
@@ -205,6 +238,12 @@ export interface ProcedureRecord extends $ObjectTypeDefinition {
        *   display name: 'ProcedureType'
        */
       procedureType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

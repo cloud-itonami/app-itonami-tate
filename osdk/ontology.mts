@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tate under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -92,12 +136,16 @@ export const objMemberDocument = defineObject({
     entityId: str(),
     documentType: str(),
     receivedAt: ts(),
-    sourceChannel: str(),
-    isProcessed: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    triageStatus: str(),
+    referralRequired: bool(),
+    contentDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,7 +155,7 @@ export const objClausePattern = defineObject({
   apiName: "ClausePattern",
   displayName: "Clause Pattern",
   pluralDisplayName: "Clause Patterns",
-  description: "A recognized legal clause or contractual provision pattern used to match against member documents.",
+  description: "A recognized legal clause or contract pattern used to match against member documents.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -115,12 +163,15 @@ export const objClausePattern = defineObject({
     entityId: str(),
     patternName: str(),
     riskLevel: str(),
-    statutoryAnchor: str(),
-    matchCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    matchFrequency: int(),
+    lastMatchedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,7 +181,7 @@ export const objJurisdiction = defineObject({
   apiName: "Jurisdiction",
   displayName: "Jurisdiction",
   pluralDisplayName: "Jurisdictions",
-  description: "A geographic jurisdiction (state or territory) with associated statutory disclosure rules and referral networks.",
+  description: "A legal jurisdiction (state, county, or federal) with associated statutory anchors and disclosure rules.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -138,12 +189,15 @@ export const objJurisdiction = defineObject({
     entityId: str(),
     jurisdictionCode: str(),
     jurisdictionName: str(),
-    referralRequired: bool(),
+    anchorVerified: bool(),
     lastVerifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,7 +207,7 @@ export const objProcedureRecord = defineObject({
   apiName: "ProcedureRecord",
   displayName: "Procedure Record",
   pluralDisplayName: "Procedure Records",
-  description: "A registered legal procedure or self-submit option available within a jurisdiction for a given document type.",
+  description: "A registered legal procedure or self-submission option available within a jurisdiction.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -163,10 +217,13 @@ export const objProcedureRecord = defineObject({
     procedureType: str(),
     isSelfSubmit: bool(),
     estimatedCost: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,20 +233,24 @@ export const objCoverageReport = defineObject({
   apiName: "CoverageReport",
   displayName: "Coverage Report",
   pluralDisplayName: "Coverage Reports",
-  description: "A generated report summarizing statutory coverage, clause match results, and referral recommendations for a member's document portfolio.",
+  description: "A generated report summarizing jurisdictional coverage, clause match statistics, and referral rates.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    generatedAt: ts(),
+    reportDate: ts(),
     totalDocuments: int(),
-    matchedPatterns: int(),
-    referralCount: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    referralRate: dbl(),
+    coverageScore: dbl(),
+    isPublished: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,27 +260,29 @@ export const objSocialPost = defineObject({
   apiName: "SocialPost",
   displayName: "Social Post",
   pluralDisplayName: "Social Posts",
-  description: "A publicly disclosed informational post generated from coverage analysis, subject to terms scanning and jurisdictional compliance.",
+  description: "A published social media post communicating coverage updates, jurisdictional changes, or concierge service announcements.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     platform: str(),
+    postContent: str(),
     publishedAt: ts(),
-    termsCleared: bool(),
-    engagementScore: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkMemberDocumentHasClausePattern = defineLink({
-  apiName: "memberDocumentHasClausePattern",
+export const linkMemberDocumentMatchesClausePattern = defineLink({
+  apiName: "memberDocumentMatchesClausePattern",
   one: {
     object: objMemberDocument,
     metadata: {
@@ -241,23 +304,23 @@ export const linkMemberDocumentHasClausePattern = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkClausePatternBelongsToJurisdiction = defineLink({
-  apiName: "clausePatternBelongsToJurisdiction",
+export const linkClausePatternAnchoredToJurisdiction = defineLink({
+  apiName: "clausePatternAnchoredToJurisdiction",
   one: {
     object: objClausePattern,
     metadata: {
-      apiName: "applicableJurisdictions",
-      displayName: "applicableJurisdictions",
-      pluralDisplayName: "applicableJurisdictions",
+      apiName: "anchoredJurisdictions",
+      displayName: "anchoredJurisdictions",
+      pluralDisplayName: "anchoredJurisdictions",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objJurisdiction,
     metadata: {
-      apiName: "patternRecords",
-      displayName: "patternRecords",
-      pluralDisplayName: "patternRecords",
+      apiName: "anchoredPatterns",
+      displayName: "anchoredPatterns",
+      pluralDisplayName: "anchoredPatterns",
       visibility: "NORMAL",
     },
   },
@@ -287,101 +350,109 @@ export const linkJurisdictionOffersProcedure = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkCoverageReportCoversMemberDocument = defineLink({
-  apiName: "coverageReportCoversMemberDocument",
+export const linkCoverageReportCoversJurisdiction = defineLink({
+  apiName: "coverageReportCoversJurisdiction",
   one: {
     object: objCoverageReport,
     metadata: {
-      apiName: "analyzedDocuments",
-      displayName: "analyzedDocuments",
-      pluralDisplayName: "analyzedDocuments",
+      apiName: "coveredJurisdictions",
+      displayName: "coveredJurisdictions",
+      pluralDisplayName: "coveredJurisdictions",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJurisdiction,
+    metadata: {
+      apiName: "coveringReports",
+      displayName: "coveringReports",
+      pluralDisplayName: "coveringReports",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkSocialPostReferencesCoverageReport = defineLink({
+  apiName: "socialPostReferencesCoverageReport",
+  one: {
+    object: objSocialPost,
+    metadata: {
+      apiName: "referencedReports",
+      displayName: "referencedReports",
+      pluralDisplayName: "referencedReports",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objCoverageReport,
+    metadata: {
+      apiName: "referencingPosts",
+      displayName: "referencingPosts",
+      pluralDisplayName: "referencingPosts",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tateLegalDefenseToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tateLegalDefenseGovernedRecords",
+      displayName: "tateLegalDefenseGovernedRecords",
+      pluralDisplayName: "tateLegalDefenseGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objMemberDocument,
     metadata: {
-      apiName: "sourceReport",
-      displayName: "sourceReport",
-      pluralDisplayName: "sourceReport",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkSocialPostDerivedFromCoverageReport = defineLink({
-  apiName: "socialPostDerivedFromCoverageReport",
+export const linkToCanonicalParent = defineLink({
+  apiName: "tateLegalDefenseToCanonicalParent",
   one: {
-    object: objSocialPost,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "sourceReports",
-      displayName: "sourceReports",
-      pluralDisplayName: "sourceReports",
+      apiName: "tateLegalDefenseDomainItems",
+      displayName: "tateLegalDefenseDomainItems",
+      pluralDisplayName: "tateLegalDefenseDomainItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCoverageReport,
+    object: objMemberDocument,
     metadata: {
-      apiName: "derivedPosts",
-      displayName: "derivedPosts",
-      pluralDisplayName: "derivedPosts",
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "entityId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionTriageMemberDocument = defineCreateObjectAction({
   objectType: objMemberDocument,
   apiName: "triage-member-document",
   displayName: "Triage Member Document",
-  description: "Initiates pattern matching and statutory anchor lookup for a newly received member document, setting isProcessed to true upon completion.",
+  description: "Classifies a received member document against clause patterns and sets the triage status, flagging for referral if risk level is high or critical.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     documentType: reqStr(),
     receivedAt: reqTs(),
-    sourceChannel: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionGenerateCoverageReport = defineCreateObjectAction({
-  objectType: objCoverageReport,
-  apiName: "generate-coverage-report",
-  displayName: "Generate Coverage Report",
-  description: "Produces a new coverage report by aggregating clause pattern matches, jurisdiction rules, and procedure availability across a member's document portfolio.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    generatedAt: reqTs(),
-    totalDocuments: reqInt(),
-    matchedPatterns: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionPublishSocialPost = defineCreateObjectAction({
-  objectType: objSocialPost,
-  apiName: "publish-social-post",
-  displayName: "Publish Social Post",
-  description: "Publishes a coverage-derived informational post after verifying terms scanning compliance and jurisdictional disclosure rules.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    platform: reqStr(),
-    publishedAt: reqTs(),
-    termsCleared: reqBool(),
+    triageStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -394,13 +465,51 @@ export const actionVerifyJurisdictionAnchors = defineCreateObjectAction({
   objectType: objJurisdiction,
   apiName: "verify-jurisdiction-anchors",
   displayName: "Verify Jurisdiction Anchors",
-  description: "Updates the lastVerifiedAt timestamp and re-validates statutory anchor references for a jurisdiction against current-law sources.",
+  description: "Re-validates statutory anchors for a jurisdiction against current law sources and updates the anchorVerified flag and lastVerifiedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     jurisdictionCode: reqStr(),
     jurisdictionName: reqStr(),
-    referralRequired: reqBool(),
+    anchorVerified: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGenerateCoverageReport = defineCreateObjectAction({
+  objectType: objCoverageReport,
+  apiName: "generate-coverage-report",
+  displayName: "Generate Coverage Report",
+  description: "Aggregates document processing statistics, clause match frequencies, and referral rates across all jurisdictions to produce a new coverage report.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    reportDate: reqTs(),
+    totalDocuments: reqInt(),
+    referralRate: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionPublishSocialPost = defineCreateObjectAction({
+  objectType: objSocialPost,
+  apiName: "publish-social-post",
+  displayName: "Publish Social Post",
+  description: "Publishes a social media post to the specified platform, enforcing egress policy checks and linking to the associated coverage report.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    platform: reqStr(),
+    postContent: reqStr(),
+    publishedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -413,13 +522,13 @@ export const actionFlagReferralRequired = defineCreateObjectAction({
   objectType: objMemberDocument,
   apiName: "flag-referral-required",
   displayName: "Flag Referral Required",
-  description: "Marks a member document as requiring professional referral based on high-stakes classification or jurisdictional referral rules.",
+  description: "Marks a member document as requiring professional referral, overriding automated triage when high-stakes indicators are detected.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     documentType: reqStr(),
     receivedAt: reqTs(),
-    sourceChannel: reqStr(),
+    triageStatus: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

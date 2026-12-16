@@ -2,7 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ClausePattern } from './ClausePattern.js';
-import type { CoverageReport } from './CoverageReport.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,41 @@ import type {
 
 export namespace MemberDocument {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'documentType'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isProcessed'
+    | 'ontologyVerificationState'
     | 'receivedAt'
-    | 'sourceChannel'
+    | 'referralRequired'
+    | 'repositoryAnchorId'
+    | 'triageStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly matchedPatterns: ClausePattern.ObjectSet;
-    readonly sourceReport: $SingleLinkAccessor<CoverageReport>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +93,9 @@ export namespace MemberDocument {
     /**
      *   property status: active
      *
-     *   display name: 'IsProcessed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isProcessed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +105,21 @@ export namespace MemberDocument {
     /**
      *   property status: active
      *
-     *   display name: 'SourceChannel'
+     *   display name: 'ReferralRequired'
      */
-    readonly sourceChannel: $PropType['string'] | undefined;
+    readonly referralRequired: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TriageStatus'
+     */
+    readonly triageStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,19 +171,32 @@ export interface MemberDocument extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       matchedPatterns: $ObjectMetadata.Link<ClausePattern, true>;
-      sourceReport: $ObjectMetadata.Link<CoverageReport, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +236,9 @@ export interface MemberDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsProcessed'
+       *   display name: 'OntologyVerificationState'
        */
-      isProcessed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +248,21 @@ export interface MemberDocument extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceChannel'
+       *   display name: 'ReferralRequired'
        */
-      sourceChannel: $PropertyDef<'string', 'nullable', 'single'>;
+      referralRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TriageStatus'
+       */
+      triageStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
